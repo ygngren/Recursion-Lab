@@ -1,7 +1,3 @@
-# COMP 205 - Project 3: Recursion Lab
-#   make        -> builds ./recursion_lab
-#   make clean  -> removes object files and the executable
-
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra
 TARGET   = recursion_lab
