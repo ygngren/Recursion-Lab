@@ -14,19 +14,11 @@
 #include "lab.h"
 #include "recursion.h"
 #include "iterative.h"
-
-/* ======================================================================
- * Input
- * ====================================================================== */
-
 /*
  * read_int - prints a prompt and reads one int with scanf. The return value
  *            of scanf is checked; letters, extra characters or a value that
  *            does not fit in an int give a warning and the question is
  *            asked again.
- * Parameters: prompt - text shown before reading
- *             out    - where the value is stored (only on success)
- * Returns   : 1 if a valid int was read, 0 on end of input
  */
 int read_int(const char *prompt, int *out)
 {
@@ -58,13 +50,8 @@ int read_int(const char *prompt, int *out)
             return 0;
     }
 }
-
 /*
  * read_int_in_range - like read_int, but repeats until min <= value <= max.
- * Parameters: prompt   - text shown before reading
- *             min, max - accepted range
- *             out      - where the value is stored (only on success)
- * Returns   : 1 on success, 0 on end of input
  */
 int read_int_in_range(const char *prompt, int min, int max, int *out)
 {
@@ -77,16 +64,13 @@ int read_int_in_range(const char *prompt, int min, int max, int *out)
             *out = value;
             return 1;
         }
-        printf("  Please enter a value between %d and %d.\n", min, max);
+        printf("enter a value between %d and %d.\n", min, max);
     }
 }
 
 /*
  * read_double - prints a prompt and reads one finite double with scanf
  *               (return value checked, bad input asked again).
- * Parameters: prompt - text shown before reading
- *             out    - where the value is stored (only on success)
- * Returns   : 1 if a valid number was read, 0 on end of input
  */
 int read_double(const char *prompt, double *out)
 {
@@ -106,9 +90,9 @@ int read_double(const char *prompt, double *out)
             if (c != ' ' && c != '\t' && c != '\r')
                 extra = 1;
         }
-        /* value != value is true only for NaN; the limits reject infinity */
+       
         if (rc != 1 || extra || value != value || value > DBL_MAX || value < -DBL_MAX)
-            printf("  Invalid input! Please enter a number such as 2 or -1.5.\n");
+            printf("Invalid input!enter a number such as 2 or -1.5.\n");
         else {
             *out = value;
             return 1;
@@ -122,10 +106,6 @@ int read_double(const char *prompt, double *out)
  * read_line - reads one line of text with fgets (never more than size - 1
  *             characters) and removes the '\n'. If the line was longer,
  *             the rest is discarded and the user is told.
- * Parameters: prompt - text shown before reading
- *             buf    - destination array
- *             size   - size of buf in bytes
- * Returns   : 1 on success, 0 on end of input
  */
 int read_line(const char *prompt, char *buf, int size)
 {
@@ -143,15 +123,10 @@ int read_line(const char *prompt, char *buf, int size)
     } else if (len == size - 1) {
         while ((c = getchar()) != '\n' && c != EOF)
             ;
-        printf("  (the text was longer than %d characters and was cut)\n", size - 1);
+        printf("(the text was longer than %d characters and was cut)\n", size - 1);
     }
     return 1;
 }
-
-/* ======================================================================
- * Menu
- * ====================================================================== */
-
 /*
  * print_menu - prints the main menu.
  * Parameters: none
@@ -159,26 +134,20 @@ int read_line(const char *prompt, char *buf, int size)
  */
 void print_menu(void)
 {
-    printf("\n==================== RECURSION LAB ====================\n");
-    printf("  1. Factorial              (and where it overflows)\n");
-    printf("  2. Fibonacci              (one n, with call counts)\n");
-    printf("  3. Fibonacci timing table (n = 10, 20, 30, 35)\n");
-    printf("  4. Multiply               (addition only)\n");
-    printf("  5. Power                  (fast exponentiation)\n");
-    printf("  6. GCD                    (Euclid's algorithm)\n");
-    printf("  7. Binary search          (sorted array)\n");
-    printf("  8. Reverse a string       (in place)\n");
+    printf(" Select the operation \n");
+    printf("  1. Factorial             \n");
+    printf("  2. Fibonacci              \n");
+    printf("  3. Fibonacci timing table \n");
+    printf("  4. Multiply               \n");
+    printf("  5. Power                  \n");
+    printf("  6. GCD                    \n");
+    printf("  7. Binary search          \n");
+    printf("  8. Reverse a string       \n");
     printf("  9. Towers of Hanoi\n");
     printf(" 10. Pass-by-value test     (twice)\n");
     printf(" 11. Call tree of recursive fib(n)\n");
     printf("  0. Exit\n");
-    printf("-------------------------------------------------------\n");
 }
-
-/* ======================================================================
- * Helpers
- * ====================================================================== */
-
 /*
  * twice - the pass-by-value example from class: x is a COPY of the
  *         caller's argument, so changing x does not change the caller's
@@ -194,13 +163,6 @@ int twice(int x)
     printf("   inside twice : x changed to %d\n", x);
     return x;
 }
-
-/*
- * twiceByAddress - receives the ADDRESS of the caller's variable, so the
- *                  change made through the pointer is seen by the caller.
- * Parameters: x - pointer to the caller's variable
- * Returns   : nothing
- */
 void twiceByAddress(int *x)
 {
     *x = *x * 2;
@@ -208,9 +170,6 @@ void twiceByAddress(int *x)
 
 /*
  * printArray - prints the elements of an int array with their indexes.
- * Parameters: a - the array (not modified)
- *             n - number of elements
- * Returns   : nothing
  */
 void printArray(const int a[], int n)
 {
@@ -228,9 +187,6 @@ void printArray(const int a[], int n)
 /*
  * fibMemoFresh - runs the memoized Fibonacci with a new, empty memo array,
  *                so every call does the full (linear) amount of work.
- * Parameters: n     - index, 0 .. MAX_FIB_N
- *             calls - pointer to the caller's call counter
- * Returns   : fib(n)
  */
 unsigned long long fibMemoFresh(int n, long *calls)
 {
@@ -247,11 +203,6 @@ unsigned long long fibMemoFresh(int n, long *calls)
  *                  fast call takes less than one clock tick, so the call is
  *                  repeated 1, 10, 100, ... times until at least 50 ms have
  *                  passed, and the average time of one call is returned.
- * Parameters: method - METHOD_RECURSIVE, METHOD_ITERATIVE or METHOD_MEMOIZED
- *             n      - index of the Fibonacci number
- *             work   - receives the call/loop count of one run
- *             result - receives fib(n)
- * Returns   : average running time of one call, in microseconds
  */
 double fibAverageTime(int method, int n, long *work, unsigned long long *result)
 {
@@ -278,17 +229,10 @@ double fibAverageTime(int method, int n, long *work, unsigned long long *result)
     }
     return (double)elapsed / CLOCKS_PER_SEC / (double)reps * 1e6;
 }
-
-/* ======================================================================
- * Demonstrations
- * ====================================================================== */
-
 /*
  * demoFactorial - menu option 1: computes n! both ways (negative n shows the
  *                 error message of the functions) and shows the first n at
  *                 which unsigned long long overflows.
- * Parameters: none
- * Returns   : nothing
  */
 void demoFactorial(void)
 {
@@ -301,8 +245,6 @@ void demoFactorial(void)
         printf("Please enter n <= %d (the results overflow long before that).\n", MAX_FACT_INPUT);
         return;
     }
-
-    /* for negative n the functions themselves print the error message */
     printf("Recursive : ");
     r = factorial(n);
     if (n >= 0)
@@ -324,13 +266,10 @@ void demoFactorial(void)
     if (n >= limit)
         printf("=> The value printed above for %d! is therefore WRONG.\n", n);
 }
-
 /*
  * demoFibonacci - menu option 2: computes fib(n) recursively (only for
  *                 n <= 40), iteratively and with memoization, with the
  *                 number of calls / loop iterations of each.
- * Parameters: none
- * Returns   : nothing
  */
 void demoFibonacci(void)
 {
@@ -352,13 +291,10 @@ void demoFibonacci(void)
     m = fibMemoFresh(n, &memo_calls);
     printf("Memoized  : fib(%d) = %llu   (%ld calls)\n", n, m, memo_calls);
 }
-
 /*
  * demoFibTable - menu option 3: for n = 10, 20, 30, 35 prints the number of
  *                calls/iterations and the running time (clock()) of the
  *                recursive, iterative and memoized Fibonacci.
- * Parameters: none
- * Returns   : nothing
  */
 void demoFibTable(void)
 {
@@ -375,8 +311,6 @@ void demoFibTable(void)
     printf("%15s | %-24s | %-17s | %-17s\n", "", "RECURSIVE", "ITERATIVE", "MEMOIZED");
     printf("%4s %10s | %10s %13s | %6s %10s | %6s %10s\n",
            "n", "fib(n)", "calls", "time (us)", "loops", "time (us)", "calls", "time (us)");
-    printf("------------------------------------------------------------------------------\n");
-
     for (i = 0; i < count; i++) {
         t_rec = fibAverageTime(METHOD_RECURSIVE, values[i], &rec_calls, &r);
         t_iter = fibAverageTime(METHOD_ITERATIVE, values[i], &loops, &it);
@@ -387,16 +321,12 @@ void demoFibTable(void)
                (r == it && it == m) ? "" : "  (results differ!)");
         fflush(stdout);
     }
-
     printf("\nRecursive calls grow about 1.6 times for every +1 in n (exponential:\n"
            "fib(n) is computed with 2*fib(n+1) - 1 calls). The iterative version needs\n"
            "only n - 1 loop iterations and the memoized one 2n - 1 calls (linear).\n");
 }
-
 /*
  * demoMultiply - menu option 4: a * b with addition only, both ways.
- * Parameters: none
- * Returns   : nothing
  */
 void demoMultiply(void)
 {
@@ -415,12 +345,9 @@ void demoMultiply(void)
     printf("Iterative : %d x %d = %lld\n", a, b, it);
     printf("Check with the * operator: %lld\n", (long long)a * b);
 }
-
 /*
  * demoPower - menu option 5: x^n with fast exponentiation, both ways.
  *             0 to a negative power is rejected (division by zero).
- * Parameters: none
- * Returns   : nothing
  */
 void demoPower(void)
 {
@@ -449,11 +376,8 @@ void demoPower(void)
     if (r > DBL_MAX || r < -DBL_MAX)
         printf("(the result is larger than DBL_MAX = %g, so it became inf)\n", DBL_MAX);
 }
-
 /*
  * demoGcd - menu option 6: greatest common divisor, both ways.
- * Parameters: none
- * Returns   : nothing
  */
 void demoGcd(void)
 {
@@ -471,8 +395,6 @@ void demoGcd(void)
 /*
  * demoBinarySearch - menu option 7: searches a key in a sorted array, both
  *                    ways. The array is passed to the functions as a parameter.
- * Parameters: none
- * Returns   : nothing
  */
 void demoBinarySearch(void)
 {
@@ -498,8 +420,6 @@ void demoBinarySearch(void)
 
 /*
  * demoReverse - menu option 8: reverses a string in place, both ways.
- * Parameters: none
- * Returns   : nothing
  */
 void demoReverse(void)
 {
@@ -520,12 +440,9 @@ void demoReverse(void)
     printf("Recursive : \"%s\"\n", a);
     printf("Iterative : \"%s\"\n", b);
 }
-
 /*
  * demoHanoi - menu option 9: prints the moves of the Towers of Hanoi with
  *             the recursive and the iterative solution (pegs A, B, C).
- * Parameters: none
- * Returns   : nothing
  */
 void demoHanoi(void)
 {
@@ -543,13 +460,10 @@ void demoHanoi(void)
     printf("\nRecursive moves: %ld, iterative moves: %ld, 2^%d - 1 = %ld\n",
            r, it, n, (1L << n) - 1);
 }
-
 /*
  * demoPassByValue - menu option 10: shows that changing a parameter inside
  *                   a function does not change the caller's variable, and
  *                   that passing the address does.
- * Parameters: none
- * Returns   : nothing
  */
 void demoPassByValue(void)
 {
@@ -565,12 +479,9 @@ void demoPassByValue(void)
     printf("After twiceByAddress(&a)  : a = %d\n", a);
     printf("-> with the address, the function changed the caller's variable.\n");
 }
-
 /*
  * demoFibTree - menu option 11: prints the call tree of the recursive fib(n)
  *               and how many times each fib(k) was computed.
- * Parameters: none
- * Returns   : nothing
  */
 void demoFibTree(void)
 {
