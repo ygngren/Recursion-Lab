@@ -1,9 +1,4 @@
-/*
- * iterative.h
- * COMP 205 - Project 3: Recursion Lab
- *
- * Iterative (loop) solutions of the same problems as recursion.h.
- */
+
 #ifndef ITERATIVE_H
 #define ITERATIVE_H
 
