@@ -1,8 +1,7 @@
-
 #ifndef RECURSION_H
 #define RECURSION_H
 
-/* fib(93) is the largest Fibonacci number that fits in unsigned long long. */
+
 const int MAX_FIB_N = 93;
 const int MEMO_SIZE = MAX_FIB_N + 1;   /* memo[0..93] */
 
