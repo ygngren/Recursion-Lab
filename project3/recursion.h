@@ -1,10 +1,4 @@
-/*
- * recursion.h
- * COMP 205 - Project 3: Recursion Lab
- *
- * Recursive solutions. The iterative (loop) versions of the same problems
- * are in iterative.h / iterative.cpp.
- */
+
 #ifndef RECURSION_H
 #define RECURSION_H
 
