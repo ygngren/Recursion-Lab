@@ -12,8 +12,7 @@
  * factorial - n! = n * (n-1)!, with 0! = 1. Negative input is rejected
  *             with an error message. For n >= 21 the result no longer fits
  *             in unsigned long long and wraps around (modulo 2^64).
- * Parameters: n - the number (must not be negative)
- * Returns   : n!, or 0 for negative n (0 is never a valid factorial)
+
  */
 unsigned long long factorial(int n)
 {
@@ -30,9 +29,6 @@ unsigned long long factorial(int n)
  * fib - fib(n) = fib(n-1) + fib(n-2), fib(0) = 0, fib(1) = 1. Every call
  *       adds 1 to *calls, so the caller can see how many calls were made
  *       (no global variable is needed).
- * Parameters: n     - index of the Fibonacci number (n <= 0 gives 0)
- *             calls - pointer to the caller's call counter
- * Returns   : fib(n)
  */
 unsigned long long fib(int n, long *calls)
 {
@@ -48,10 +44,6 @@ unsigned long long fib(int n, long *calls)
  * fibMemo - memoized Fibonacci: a result is computed once, stored in memo[]
  *           and reused afterwards, so each fib(k) is computed only one time.
  *           memo[k] == 0 means "not computed yet" (fib(k) > 0 for k >= 1).
- * Parameters: n     - index, 0 .. MAX_FIB_N
- *             memo  - array of at least n + 1 elements, filled with 0 by the caller
- *             calls - pointer to the caller's call counter
- * Returns   : fib(n)
  */
 unsigned long long fibMemo(int n, unsigned long long memo[], long *calls)
 {
@@ -60,7 +52,7 @@ unsigned long long fibMemo(int n, unsigned long long memo[], long *calls)
         return 0;
     if (n == 1)
         return 1;
-    if (memo[n] != 0)                             /* already known */
+    if (memo[n] != 0)                             
         return memo[n];
     memo[n] = fibMemo(n - 1, memo, calls) + fibMemo(n - 2, memo, calls);
     return memo[n];
@@ -71,10 +63,6 @@ unsigned long long fibMemo(int n, unsigned long long memo[], long *calls)
  *           printed on its own line, indented by its depth, with the value
  *           it returns. counts[k] records how many times fib(k) was called,
  *           which shows how often the same subproblem is solved again.
- * Parameters: n      - index of the Fibonacci number
- *             depth  - depth of this call (0 for the first call)
- *             counts - array of at least n + 1 counters, set to 0 by the caller
- * Returns   : nothing
  */
 void fibTree(int n, int depth, long counts[])
 {
@@ -98,8 +86,6 @@ void fibTree(int n, int depth, long counts[])
  * multiply - a * b using addition only: a * b = a + a * (b - 1),
  *            a * 0 = 0, and a * b = -(a * (-b)) for negative b.
  *            The recursion depth is |b|, so b must stay small.
- * Parameters: a, b - the numbers to multiply
- * Returns   : a * b
  */
 long long multiply(int a, int b)
 {
@@ -114,9 +100,6 @@ long long multiply(int a, int b)
  * power - fast exponentiation: x^n = (x^(n/2))^2, times x when n is odd.
  *         Only about log2(n) recursive calls are needed instead of n.
  *         x^(-n) = 1 / x^n for negative n.
- * Parameters: x - base
- *             n - exponent (x = 0 with negative n is checked by the caller)
- * Returns   : x to the power n
  */
 double power(double x, int n)
 {
@@ -135,8 +118,6 @@ double power(double x, int n)
 
 /*
  * gcd - Euclid's algorithm: gcd(a, b) = gcd(b, a mod b), gcd(a, 0) = |a|.
- * Parameters: a, b - integers (gcd(0, 0) is returned as 0)
- * Returns   : the greatest common divisor, always >= 0
  */
 int gcd(int a, int b)
 {
@@ -148,10 +129,6 @@ int gcd(int a, int b)
 /*
  * binarySearch - searches key in the sorted part a[lo..hi]: compares it with
  *                the middle element and continues in the left or right half.
- * Parameters: a      - array sorted in increasing order (not modified)
- *             lo, hi - first and last index of the part to search
- *             key    - value to find
- * Returns   : an index where a[index] == key, or -1 if key is not there
  */
 int binarySearch(const int a[], int lo, int hi, int key)
 {
@@ -170,9 +147,6 @@ int binarySearch(const int a[], int lo, int hi, int key)
 /*
  * reverse - reverses s[lo..hi] in place: swaps the two ends and then
  *           reverses the part between them.
- * Parameters: s      - the character array to modify
- *             lo, hi - indexes of the first and last character
- * Returns   : nothing
  */
 void reverse(char s[], int lo, int hi)
 {
@@ -190,11 +164,6 @@ void reverse(char s[], int lo, int hi)
  * hanoi - Towers of Hanoi: move n-1 disks out of the way (to via), move the
  *         largest disk to the target, then move the n-1 disks onto it.
  *         Every move is printed.
- * Parameters: n    - number of disks
- *             from - name of the starting peg
- *             to   - name of the target peg
- *             via  - name of the helper peg
- * Returns   : number of moves made (2^n - 1)
  */
 long hanoi(int n, char from, char to, char via)
 {
