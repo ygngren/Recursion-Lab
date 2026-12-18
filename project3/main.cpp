@@ -10,8 +10,6 @@
 
 /*
  * main - program entry point: menu loop with do...while and switch.
- * Parameters: none
- * Returns   : 0 on normal termination
  */
 int main(void)
 {
